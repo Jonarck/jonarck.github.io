@@ -28,8 +28,7 @@ highlights:
           - Capstone co-supervised by the School of Architecture
   - title: Research Interests
     text: I study AI-assisted design across matter, space, interaction, and media.
-    connections: I explore how molecular representations can inform spatial layouts and how designers guide AI in both settings. In film and fiction, I’m interested in how creators steer AI to shape an audience’s experience, whether by moving a camera within a scene or choosing when a reader learns a character’s secret.
-    methods: I also study AI foundations and related questions in these fields. Across all four areas, design problems motivate my research on how to represent structures and sequences in data, adapt foundation models, and build agents that can revise a design in response to human feedback.
+    detail: Across these areas, I ask how people and AI turn a design intention into an artifact, and how design theory helps us evaluate and refine it. This question shapes my research on representation and generation in AI, feedback and control in human–AI interaction, and how each field relates form to function or experience.
   - title: Outside Work
     text: Architecture, historical sites, music history, and anime.
 

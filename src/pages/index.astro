@@ -46,8 +46,7 @@ const personal = profile.highlights.find(item => item.title === 'Outside Work');
           <ul class="research-interests">
             {designAreas.map(topic => <li><span class="research-interest-name">{topic.title}</span> · {topic.scope}</li>)}
           </ul>
-          {interests?.connections && <p class="research-detail">{interests.connections}</p>}
-          {interests?.methods && <p class="research-detail">{interests.methods}</p>}
+          {interests?.detail && <p class="research-detail">{interests.detail}</p>}
         </dd></div>
         <div><dt>Outside work</dt><dd>{personal?.text}</dd></div>
       </dl>
