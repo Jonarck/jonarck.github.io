@@ -1,7 +1,7 @@
 ---
 import { profile, type Publication } from '../lib/site';
-interface Props { pub: Publication; hidden?: boolean }
-const { pub, hidden = false } = Astro.props;
+interface Props { pub: Publication; hidden?: boolean; titleTag?: 'h3' | 'h4' }
+const { pub, hidden = false, titleTag: Title = 'h3' } = Astro.props;
 const leadAuthor = pub.authorship !== 'co-author';
 ---
 <article class="publication pub-row" id={pub.id} data-publication data-topic={pub.topic} data-selected={String(pub.selected)} hidden={hidden}>
@@ -14,7 +14,7 @@ const leadAuthor = pub.authorship !== 'co-author';
   </div>
   <div class="pub-body">
     <p class="pub-focus">{pub.focus}</p>
-    <h3>{pub.url ? <a href={pub.url} target="_blank" rel="noopener">{pub.title}</a> : pub.title}</h3>
+    <Title>{pub.url ? <a href={pub.url} target="_blank" rel="noopener">{pub.title}</a> : pub.title}</Title>
     <p class="pub-authors">{pub.authors.split(', ').map((name, index) => <>{index > 0 ? ', ' : ''}{profile.author_highlight.some(highlight => name.replace(/\*/g, '') === highlight) ? <strong>{name}</strong> : name}</>)}</p>
     <p class="pub-venue">{pub.venue}, {pub.year}{pub.status === 'accepted' && <span class="pub-status">Accepted</span>}{pub.status === 'preprint' && <span class="pub-status">Preprint</span>}</p>
     {pub.work_period && <p class="pub-period">Research period · {pub.work_period}</p>}

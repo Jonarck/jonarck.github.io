@@ -23,4 +23,12 @@
 - id: supporting
   title: Supporting research
   scope: AI methods & related domain studies
-  description: How can models reason about changes over time and predict where people will go next?
+  description: How can AI learn from data to reason about time, space, and the physical world?
+  subtopics:
+    - id: spatiotemporal-ai
+      title: Spatiotemporal AI
+      description: How can models reason about changes over time and predict where people will go next?
+    - id: physical-ai
+      title: Physical AI
+    - id: dcai
+      title: DCAI

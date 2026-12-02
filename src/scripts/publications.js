@@ -3,6 +3,7 @@ if (library) {
   const form = library.querySelector('.publication-filters');
   const rows = [...library.querySelectorAll('[data-publication]')];
   const groups = [...library.querySelectorAll('[data-publication-group]')];
+  const subgroups = library.querySelectorAll('[data-publication-subgroup]');
   const results = document.getElementById('publication-results');
   const empty = document.getElementById('publication-empty');
 
@@ -24,6 +25,9 @@ if (library) {
       group.hidden = !matchesArea || (groupRows.length > 0 && count === 0);
       if (!group.hidden && groupRows.length === 0) visibleEmptyArea = true;
       group.querySelector('[data-group-count]').textContent = String(count);
+    }
+    for (const subgroup of subgroups) {
+      subgroup.hidden = selection === 'selected' && !subgroup.querySelector('[data-publication]:not([hidden])');
     }
     results.textContent = `${visible} ${selection === 'selected' ? 'selected ' : ''}publication${visible === 1 ? '' : 's'}`;
     empty.hidden = visible !== 0 || visibleEmptyArea;

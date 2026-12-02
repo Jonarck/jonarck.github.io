@@ -100,7 +100,7 @@ h2 { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
 .research-selected { margin-bottom: 24px; }
 .publication { padding: 25px 0; }
 .publication:last-child { border-bottom: 0; padding-bottom: 8px; }
-.publication h3 { font-size: 16px; max-width: 850px; }
+.publication :is(h3, h4) { font-size: 16px; max-width: 850px; }
 .pub-meta { font-size: 11px; gap: 6px 15px; }
 .pub-authors { font-size: 12px; }
 .pub-links { gap: 8px; }
@@ -199,7 +199,7 @@ h2 { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
   .section-heading { gap: 7px; }
   .section-heading > a { font-size: 11px; }
   .publication { padding: 23px 0; }
-  .publication h3 { font-size: 15px; }
+  .publication :is(h3, h4) { font-size: 15px; }
   .pub-meta { font-size: 10px; }
   .pub-summary { font-size: 12px; }
   .pub-authors { font-size: 11px; }

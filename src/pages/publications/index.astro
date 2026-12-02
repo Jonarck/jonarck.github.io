@@ -7,7 +7,11 @@ const interests = profile.highlights.find(item => item.title === 'Research Inter
 const selectedCount = publications.filter(pub => pub.selected).length;
 const groups = topics.map(topic => {
   const papers = publications.filter(pub => pub.topic === topic.id);
-  return { ...topic, papers };
+  const subtopics = topic.subtopics.map(subtopic => ({
+    ...subtopic, papers: papers.filter(pub => pub.subtopic === subtopic.id),
+  }));
+  const ungrouped = papers.filter(pub => !subtopics.some(sub => sub.id === pub.subtopic));
+  return { ...topic, papers, subtopics, ungrouped };
 });
 ---
 <PageLayout title="Research">
@@ -38,8 +42,14 @@ const groups = topics.map(topic => {
         <h2 id={`heading-${topic.id}`}>{topic.title}<span data-group-count>{topic.papers.length}</span></h2>
         <p>{topic.description}</p>
       </header>
-      {topic.papers.map(pub => <Publication pub={pub} />)}
-      {topic.papers.length === 0 && <p class="publication-area-empty">{topic.empty_message ?? 'No publications yet.'}</p>}
+      {topic.ungrouped.map(pub => <Publication pub={pub} />)}
+      {topic.subtopics.map(sub => <section class="publication-subgroup" data-publication-subgroup aria-labelledby={`${topic.id}-${sub.id}`}>
+        <h3 id={`${topic.id}-${sub.id}`}>{sub.title}</h3>
+        {sub.description && <p>{sub.description}</p>}
+        {sub.papers.map(pub => <Publication pub={pub} titleTag="h4" />)}
+        {sub.papers.length === 0 && <p>Coming soon</p>}
+      </section>)}
+      {topic.papers.length === 0 && topic.subtopics.length === 0 && <p class="publication-area-empty">{topic.empty_message ?? 'No publications yet.'}</p>}
     </section>)}
     <div id="publication-empty" class="empty-state" hidden><p>No selected papers in this area yet.</p><button type="button" id="reset-publications">Show all work</button></div>
   </div>

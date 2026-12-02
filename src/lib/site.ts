@@ -23,12 +23,18 @@ const researchTopicSchema = z.object({
   title: z.string(),
   scope: z.string(),
   description: z.string(),
+  subtopics: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    description: z.string().optional(),
+  })).default([]),
   empty_message: z.string().optional(),
 });
 const publicationSchema = z.object({
   id: z.string(), title: z.string(), summary: z.string(), year: z.number(),
   published: z.string().regex(/^\d{4}(-\d{2}-\d{2})?$/), venue: z.string(), authors: z.string(),
   topic: researchTopicId,
+  subtopic: z.string().optional(),
   focus: z.string(), status: z.enum(['published', 'preprint', 'accepted']),
   authorship: z.enum(['first', 'co-first', 'co-author']),
   selected: z.boolean().default(false),
